@@ -1,0 +1,38 @@
+function doGet() {
+  return HtmlService.createHtmlOutput(`
+    <!DOCTYPE html>
+    <html>
+    <body style="font-family:sans-serif;text-align:center;padding:20px">
+
+      <h2>🐱 Cat Fortune</h2>
+
+      <button onclick="drawFortune()">
+        🎲 Draw Fortune
+      </button>
+
+      <p id="fortune" style="margin-top:20px;font-size:18px;"></p>
+
+      <script>
+        const fortunes = [
+          "🐱 วันนี้อาจมี XP ซ่อนอยู่ในที่ที่คาดไม่ถึง",
+          "🐱 Quest เล็ก ๆ ก็มีความหมาย",
+          "🐱 Gold เพิ่มทีละนิดก็ยังดี",
+          "🐱 บาง Event มีค่ามากกว่าแผนที่วางไว้",
+          "🐱 วันนี้เหมาะกับการพักฟื้น HP",
+          "🐱 โอกาสบางอย่างกำลังเดินเข้ามา",
+          "🐱 ลองเปิดรับสิ่งใหม่สักเล็กน้อย",
+          "🐱 วันนี้อาจได้ Trophy ใหม่"
+        ];
+
+        function drawFortune() {
+          const random =
+            fortunes[Math.floor(Math.random() * fortunes.length)];
+
+          document.getElementById("fortune").innerText = random;
+        }
+      </script>
+
+    </body>
+    </html>
+  `);
+}
